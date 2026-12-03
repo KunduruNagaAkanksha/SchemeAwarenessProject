@@ -1,0 +1,1186 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ selected_language|default:'te' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="{% static 'schemes/manifest.json' %}">
+    <meta name="theme-color" content="#176b45">
+
+    <title>
+        {% if selected_language == 'en' %}Our Schemes | Government Scheme Information
+        {% elif selected_language == 'hi' %}हमारी योजना | सरकारी योजनाओं की जानकारी
+        {% elif selected_language == 'kn' %}ನಮ್ಮ ಯೋಜನೆ | ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಮಾಹಿತಿ
+        {% else %}మన పథకం | ప్రభుత్వ పథకాల సమాచారం{% endif %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'schemes/style.css' %}">
+</head>
+
+<body>
+    <div id="offlineBanner" class="offline-banner" role="status" hidden>
+        {% if selected_language == 'en' %}You are offline. Previously loaded information may still be available.
+        {% elif selected_language == 'hi' %}आप ऑफ़लाइन हैं। पहले से लोड जानकारी अभी उपलब्ध हो सकती है।
+        {% elif selected_language == 'kn' %}ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ಮೊದಲೇ ಲೋಡ್ ಮಾಡಿದ ಮಾಹಿತಿ ಲಭ್ಯವಾಗಬಹುದು.
+        {% else %}మీరు ఇంటర్నెట్ లేకుండా ఉన్నారు. గతంలో లోడ్ చేసిన సమాచారం అందుబాటులో ఉండవచ్చు.{% endif %}
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-content">
+
+            <h1>
+                {% if selected_language == 'en' %}Our Schemes
+                {% elif selected_language == 'hi' %}हमारी योजनाएँ
+                {% elif selected_language == 'kn' %}ನಮ್ಮ ಯೋಜನೆಗಳು
+                {% else %}మన పథకం{% endif %}
+            </h1>
+
+            <p>
+                {% if selected_language == 'en' %}Government schemes, now in your language
+                {% elif selected_language == 'hi' %}सरकारी योजनाएँ, अब आपकी भाषा में
+                {% elif selected_language == 'kn' %}ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು, ಈಗ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ
+                {% else %}ప్రభుత్వ పథకాలు ఇప్పుడు మీ భాషలో{% endif %}
+            </p>
+
+            <!-- LANGUAGE SELECTOR -->
+            <form method="GET" action="/" class="language-form">
+
+                {% if search_query %}
+                    <input type="hidden" name="q" value="{{ search_query }}">
+                {% endif %}
+
+                {% if selected_category %}
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                {% endif %}
+
+                <label for="language">
+                    {% if selected_language == 'en' %}Choose Language:
+                    {% elif selected_language == 'hi' %}भाषा चुनें:
+                    {% elif selected_language == 'kn' %}ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ:
+                    {% else %}భాషను ఎంచుకోండి:{% endif %}
+                </label>
+
+                <select name="lang" id="language" onchange="this.form.submit()">
+
+                    <option value="te" {% if selected_language == 'te' %}selected{% endif %}>తెలుగు</option>
+                    <option value="en" {% if selected_language == 'en' %}selected{% endif %}>English</option>
+                    <option value="hi" {% if selected_language == 'hi' %}selected{% endif %}>हिन्दी</option>
+                    <option value="kn" {% if selected_language == 'kn' %}selected{% endif %}>ಕನ್ನಡ</option>
+
+                </select>
+
+            </form>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section speech-content">
+
+            <h2>
+                {% if selected_language == 'en' %}Hello! 👋
+                {% elif selected_language == 'hi' %}नमस्ते! 👋
+                {% elif selected_language == 'kn' %}ನಮಸ್ಕಾರ! 👋
+                {% else %}నమస్కారం! 👋{% endif %}
+            </h2>
+
+            <p>
+                {% if selected_language == 'en' %}
+                    Easily find out about the government schemes available to you.
+                {% elif selected_language == 'hi' %}
+                    आपके लिए उपलब्ध सरकारी योजनाओं के बारे में आसानी से जानें।
+                {% elif selected_language == 'kn' %}
+                    ನಿಮಗೆ ಲಭ್ಯವಿರುವ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ಸುಲಭವಾಗಿ ತಿಳಿದುಕೊಳ್ಳಿ.
+                {% else %}
+                    మీకు అందుబాటులో ఉన్న ప్రభుత్వ పథకాలను సులభంగా తెలుసుకోండి.
+                {% endif %}
+            </p>
+
+        </section>
+
+
+        <!-- VOICE ASSISTANCE -->
+        <section class="voice-section">
+
+            <h2>
+                {% if selected_language == 'en' %}Listen to Scheme Information
+                {% elif selected_language == 'hi' %}योजना की जानकारी सुनें
+                {% elif selected_language == 'kn' %}ಯೋಜನೆಗಳ ಮಾಹಿತಿಯನ್ನು ಆಲಿಸಿ
+                {% else %}పథకాల సమాచారం వినండి{% endif %}
+            </h2>
+
+            <p class="voice-instruction">
+                🔊
+                {% if selected_language == 'en' %}Tap here to listen
+                {% elif selected_language == 'hi' %}सुनने के लिए यहाँ दबाएँ
+                {% elif selected_language == 'kn' %}ಕೇಳಲು ಇಲ್ಲಿ ಒತ್ತಿರಿ
+                {% else %}వినడానికి ఇక్కడ నొక్కండి{% endif %}
+            </p>
+
+            <div class="voice-controls">
+
+                <button type="button" class="voice-btn" id="voiceButton" onclick="toggleSpeech()">
+                    🔊
+                    {% if selected_language == 'en' %}Listen
+                    {% elif selected_language == 'hi' %}सुनें
+                    {% elif selected_language == 'kn' %}ಆಲಿಸಿ
+                    {% else %}వినండి{% endif %}
+                </button>
+
+                <button type="button" class="restart-btn" onclick="restartSpeech()">
+                    ↻
+                    {% if selected_language == 'en' %}Listen from the beginning
+                    {% elif selected_language == 'hi' %}शुरू से सुनें
+                    {% elif selected_language == 'kn' %}ಆರಂಭದಿಂದ ಆಲಿಸಿ
+                    {% else %}మొదటి నుంచి వినండి{% endif %}
+                </button>
+
+                <button type="button" class="stop-btn" onclick="stopSpeech()">
+                    ⏹
+                    {% if selected_language == 'en' %}Stop
+                    {% elif selected_language == 'hi' %}रोकें
+                    {% elif selected_language == 'kn' %}ನಿಲ್ಲಿಸಿ
+                    {% else %}ఆపండి{% endif %}
+                </button>
+
+            </div>
+            <!-- VOICE QUESTION ASSISTANT -->
+
+<div class="voice-chat">
+
+    <h3>
+        {% if selected_language == 'en' %}Ask About Government Schemes
+        {% elif selected_language == 'hi' %}सरकारी योजनाओं के बारे में पूछें
+        {% elif selected_language == 'kn' %}ಸರ್ಕಾರಿ ಯೋಜೆಗಳ ಬಗ್ಗೆ ಕೇಳಿ
+        {% else %}ప్రభుత్వ పథకాల గురించి అడగండి{% endif %}
+    </h3>
+
+    <p>
+        {% if selected_language == 'en' %}Press the microphone and speak your question.
+        {% elif selected_language == 'hi' %}माइक दबाएँ और अपना सवाल पूछें।
+        {% elif selected_language == 'kn' %}ಮೈಕ್ ಒತ್ತಿ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ.
+        {% else %}మైక్ నొక్కి మీ ప్రశ్న అడగండి.{% endif %}
+    </p>
+
+    <label for="speechInputLanguage">
+        {% if selected_language == 'en' %}Choose the language you will speak:
+        {% elif selected_language == 'hi' %}आप जिस भाषा में बोलेंगे, उसे चुनें:
+        {% elif selected_language == 'kn' %}ನೀವು ಮಾತನಾಡುವ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ:
+        {% else %}మీరు మాట్లాడే భాషను ఎంచుకోండి:{% endif %}
+    </label>
+    <select id="speechInputLanguage">
+        <option value="te" {% if selected_language == 'te' %}selected{% endif %}>తెలుగు</option>
+        <option value="en" {% if selected_language == 'en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if selected_language == 'hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="kn" {% if selected_language == 'kn' %}selected{% endif %}>ಕನ್ನಡ</option>
+    </select>
+
+    <button type="button" id="askButton" onclick="startListening()">
+        🎤
+        {% if selected_language == 'en' %}Ask Your Question
+        {% elif selected_language == 'hi' %}अपना सवाल पूछें
+        {% elif selected_language == 'kn' %}ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ
+        {% else %}మీ ప్రశ్న అడగండి{% endif %}
+    </button>
+
+    <form id="textQuestionForm" class="text-question-form">
+        {% csrf_token %}
+        <label for="textQuestion">
+            {% if selected_language == 'en' %}Or type your question
+            {% elif selected_language == 'hi' %}या अपना सवाल लिखें
+            {% elif selected_language == 'kn' %}ಅಥವಾ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ
+            {% else %}లేదా మీ ప్రశ్న టైప్ చేయండి{% endif %}
+        </label>
+        <input id="textQuestion" type="text" autocomplete="off">
+        <button type="submit">
+            {% if selected_language == 'en' %}Ask
+            {% elif selected_language == 'hi' %}पूछें
+            {% elif selected_language == 'kn' %}ಕೇಳಿ
+            {% else %}అడగండి{% endif %}
+        </button>
+    </form>
+
+    <p id="listeningStatus"></p>
+
+    <div id="voiceAnswer" aria-live="polite"></div>
+
+</div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+
+            <h2>
+                {% if selected_language == 'en' %}Find the Scheme You Need
+                {% elif selected_language == 'hi' %}अपनी ज़रूरत की योजना खोजें
+                {% elif selected_language == 'kn' %}ನಿಮಗೆ ಬೇಕಾದ ಯೋಜನೆಯನ್ನು ಹುಡುಕಿ
+                {% else %}మీకు కావలసిన పథకం వెతకండి{% endif %}
+            </h2>
+
+            <form method="GET" action="/" class="search-form">
+
+                <input type="hidden" name="lang" value="{{ selected_language }}">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="{% if selected_language == 'en' %}Search by scheme name or information...{% elif selected_language == 'hi' %}योजना का नाम या जानकारी खोजें...{% elif selected_language == 'kn' %}ಯೋಜನೆಯ ಹೆಸರು ಅಥವಾ ಮಾಹಿತಿಯನ್ನು ಹುಡುಕಿ...{% else %}పథకం పేరు లేదా సమాచారం వెతకండి...{% endif %}"
+                    value="{{ search_query }}"
+                    aria-label="Search government schemes">
+
+                <button type="submit">
+                    🔍
+                    {% if selected_language == 'en' %}Search
+                    {% elif selected_language == 'hi' %}खोजें
+                    {% elif selected_language == 'kn' %}ಹುಡುಕಿ
+                    {% else %}వెతకండి{% endif %}
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CATEGORY SECTION -->
+        
+<section class="category-section">
+
+    <h2>
+        {% if selected_language == 'en' %}Choose Your Occupation
+        {% elif selected_language == 'hi' %}अपना व्यवसाय चुनें
+        {% elif selected_language == 'kn' %}ನಿಮ್ಮ ವೃತ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+        {% else %}మీ వృత్తిని ఎంచుకోండి{% endif %}
+    </h2>
+
+    <p>
+        {% if selected_language == 'en' %}Choose the category that applies to you
+        {% elif selected_language == 'hi' %}अपने लिए उपयुक्त श्रेणी चुनें
+        {% elif selected_language == 'kn' %}ನಿಮಗೆ ಸಂಬಂಧಿಸಿದ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ
+        {% else %}మీకు సంబంధించిన వర్గವನ್ನು ఎంచుకోండి{% endif %}
+    </p>
+
+    <div class="categories {% if search_query %}search-results-categories{% endif %}">
+
+        <a href="?category=farmer&lang={{ selected_language }}" class="category {% if selected_category == 'farmer' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/farmer.jpg' %}" alt="Farmer">
+            <strong>{% if selected_language == 'en' %}Farmers{% elif selected_language == 'hi' %}किसान{% elif selected_language == 'kn' %}ರೈತರು{% else %}రైతులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=agri_labour&lang={{ selected_language }}" class="category {% if selected_category == 'agri_labour' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/agri_labour.jpg' %}" alt="Agricultural labourers">
+            <strong>{% if selected_language == 'en' %}Agricultural Labourers{% elif selected_language == 'hi' %}कृषि मज़दूर{% elif selected_language == 'kn' %}ಕೃಷಿ ಕಾರ್ಮಿಕರು{% else %}వ్యవసాయ కూలీలు{% endif %}</strong>
+        </a>
+
+        <a href="?category=student&lang={{ selected_language }}" class="category {% if selected_category == 'student' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/student.jpg' %}" alt="Students">
+            <strong>{% if selected_language == 'en' %}Students{% elif selected_language == 'hi' %}विद्यार्थी{% elif selected_language == 'kn' %}ವಿದ್ಯಾರ್ಥಿಗಳು{% else %}విద్యార్థులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=women&lang={{ selected_language }}" class="category {% if selected_category == 'women' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/women.jpg' %}" alt="Women">
+            <strong>{% if selected_language == 'en' %}Women{% elif selected_language == 'hi' %}महिलाएँ{% elif selected_language == 'kn' %}ಮಹಿಳೆಯರು{% else %}మహిళలు{% endif %}</strong>
+        </a>
+
+        <a href="?category=worker&lang={{ selected_language }}" class="category {% if selected_category == 'worker' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/worker.jpg' %}" alt="Workers">
+            <strong>{% if selected_language == 'en' %}Workers{% elif selected_language == 'hi' %}श्रमिक{% elif selected_language == 'kn' %}ಕಾರ್ಮಿಕರು{% else %}కార్మికులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=business&lang={{ selected_language }}" class="category {% if selected_category == 'business' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/business.jpg' %}" alt="Small business owners">
+            <strong>{% if selected_language == 'en' %}Small Business Owners{% elif selected_language == 'hi' %}छोटे व्यवसायी{% elif selected_language == 'kn' %}ಸಣ್ಣ ವ್ಯಾಪಾರ ಮಾಲೀಕರು{% else %}చిన్న వ్యాపారులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=artisan&lang={{ selected_language }}" class="category {% if selected_category == 'artisan' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/artisan.jpg' %}" alt="Artisans">
+            <strong>{% if selected_language == 'en' %}Artisans{% elif selected_language == 'hi' %}कारीगर{% elif selected_language == 'kn' %}ಕುಶಲಕರ್ಮಿಗಳು{% else %}చేతివృత్తుల వారు{% endif %}</strong>
+        </a>
+
+        <a href="?category=senior&lang={{ selected_language }}" class="category {% if selected_category == 'senior' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/senior.jpg' %}" alt="Senior citizens">
+            <strong>{% if selected_language == 'en' %}Senior Citizens{% elif selected_language == 'hi' %}वरिष्ठ नागरिक{% elif selected_language == 'kn' %}ಹಿರಿಯ ನಾಗರಿಕರು{% else %}వృద్ధులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=fisherman&lang={{ selected_language }}" class="category {% if selected_category == 'fisherman' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/fisherman.jpg' %}" alt="Fishers">
+            <strong>{% if selected_language == 'en' %}Fishers{% elif selected_language == 'hi' %}मछुआरे{% elif selected_language == 'kn' %}ಮೀನುಗಾರರು{% else %}మత్స్యకారులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=livestock&lang={{ selected_language }}" class="category {% if selected_category == 'livestock' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/livestock.jpg' %}" alt="Livestock and dairy farmers">
+            <strong>{% if selected_language == 'en' %}Livestock and Dairy Farmers{% elif selected_language == 'hi' %}पशुपालक और डेयरी किसान{% elif selected_language == 'kn' %}ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಹೈನುಗಾರರು{% else %}పశుపోషకులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=unemployed&lang={{ selected_language }}" class="category {% if selected_category == 'unemployed' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/unemployed.jpg' %}" alt="Unemployed people">
+            <strong>{% if selected_language == 'en' %}Unemployed People{% elif selected_language == 'hi' %}बेरोज़गार लोग{% elif selected_language == 'kn' %}ನಿರುದ್ಯೋಗಿಗಳು{% else %}నిరుద్యోగులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=disability&lang={{ selected_language }}" class="category {% if selected_category == 'disability' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/disability.jpg' %}" alt="Persons with disabilities">
+            <strong>{% if selected_language == 'en' %}Persons with Disabilities{% elif selected_language == 'hi' %}दिव्यांगजन{% elif selected_language == 'kn' %}ವಿಕಲಚೇತನರು{% else %}దివ్యాంగులు{% endif %}</strong>
+        </a>
+
+        <a href="?category=other&lang={{ selected_language }}" class="category {% if selected_category == 'other' %}active{% endif %}">
+            <img src="{% static 'schemes/images/categories/other.jpg' %}" alt="Other categories">
+            <strong>{% if selected_language == 'en' %}Others{% elif selected_language == 'hi' %}अन्य{% elif selected_language == 'kn' %}ಇತರೆ{% else %}ఇతరులు{% endif %}</strong>
+        </a>
+
+    </div>
+
+{% if selected_category %}
+<a href="/?lang={{ selected_language }}" class="back-to-categories">
+    {% if selected_language == 'en' %}← Back to Categories
+    {% elif selected_language == 'hi' %}← श्रेणियों पर वापस जाएँ
+    {% elif selected_language == 'kn' %}← ವರ್ಗಗಳಿಗೆ ಹಿಂತಿರುಗಿ
+    {% else %}← వర్గాలకు తిరిగి వెళ్లండి{% endif %}
+</a>
+{% endif %}
+
+<a href="/?lang={{ selected_language }}" class="all-schemes-link">
+        {% if selected_language == 'en' %}View All Schemes
+        {% elif selected_language == 'hi' %}सभी योजनाएँ देखें
+        {% elif selected_language == 'kn' %}ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ
+        {% else %}అన్ని పథకాలు చూడండి{% endif %}
+    </a>
+
+</section>
+
+
+        <!-- SCHEME SECTION -->
+        <section class="scheme-section">
+
+            <h2>
+                {% if selected_language == 'en' %}Government Schemes
+                {% elif selected_language == 'hi' %}सरकारी योजनाएँ
+                {% elif selected_language == 'kn' %}ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು
+                {% else %}ప్రభుత్వ పథకాలు{% endif %}
+            </h2>
+
+            {% if search_query %}
+
+                <p class="result-info">
+                    {% if selected_language == 'en' %}Results for
+                    {% elif selected_language == 'hi' %}इसके लिए परिणाम
+                    {% elif selected_language == 'kn' %}ಇದಕ್ಕಾಗಿ ಫಲಿತಾಂಶಗಳು
+                    {% else %}దీని కోసం ఫలితాలు{% endif %}
+                    "{{ search_query }}"
+                </p>
+
+            {% elif selected_category %}
+
+                <p class="result-info">
+                    {% if selected_language == 'en' %}Schemes for your selected category
+                    {% elif selected_language == 'hi' %}आपकी चुनी हुई श्रेणी की योजनाएँ
+                    {% elif selected_language == 'kn' %}ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ವರ್ಗದ ಯೋಜನೆಗಳು
+                    {% else %}మీరు ఎంచుకున్న వర్గానికి సంబంధించిన పథకాలు{% endif %}
+                </p>
+
+            {% else %}
+
+                <p class="result-info">
+                    {% if selected_language == 'en' %}Explore the schemes available to you
+                    {% elif selected_language == 'hi' %}आपके लिए उपलब्ध योजनाओं के बारे में जानें
+                    {% elif selected_language == 'kn' %}ನಿಮಗೆ ಲಭ್ಯವಿರುವ ಯೋಜನೆಗಳನ್ನು ತಿಳಿದುಕೊಳ್ಳಿ
+                    {% else %}మీకు అందుబాటులో ఉన్న పథకాలను తెలుసుకోండి{% endif %}
+                </p>
+
+            {% endif %}
+
+
+            <div class="scheme-list speech-content">
+
+                {% for scheme in schemes %}
+
+                    <article class="scheme-card" data-category="{{ scheme.category }}">
+
+                        <h3>{{ scheme.display_name }}</h3>
+
+                        <p>{{ scheme.display_description }}</p>
+
+                        {% if scheme.translation_unavailable %}
+                            <p class="translation-warning">
+                                {% if selected_language == 'en' %}Verified translation unavailable. Official English information may be available at the source below.
+                                {% elif selected_language == 'hi' %}सत्यापित हिंदी अनुवाद उपलब्ध नहीं है। आधिकारिक स्रोत में जानकारी उपलब्ध हो सकती है।
+                                {% elif selected_language == 'kn' %}ಪರಿಶೀಲಿತ ಕನ್ನಡ ಅನುವಾದ ಲಭ್ಯವಿಲ್ಲ. ಅಧಿಕೃತ ಮೂಲದಲ್ಲಿ ಮಾಹಿತಿ ಲಭ್ಯವಾಗಬಹುದು.
+                                {% else %}ధృవీకరించిన తెలుగు అనువాదం అందుబాటులో లేదు.{% endif %}
+                            </p>
+                        {% endif %}
+
+                        {% if scheme.verification_status == 'needs_verification' %}
+                            <p class="verification-warning">
+                                {% if selected_language == 'en' %}Needs verification
+                                {% elif selected_language == 'hi' %}सत्यापन आवश्यक
+                                {% elif selected_language == 'kn' %}ಪರಿಶೀಲನೆ ಅಗತ್ಯ
+                                {% else %}ధృవీకరణ అవసరం{% endif %}
+                            </p>
+                        {% endif %}
+
+                        <div class="scheme-details">
+
+                            <div>
+                                <h4>
+                                    {% if selected_language == 'en' %}Eligibility
+                                    {% elif selected_language == 'hi' %}पात्रता
+                                    {% elif selected_language == 'kn' %}ಅರ್ಹತೆ
+                                    {% else %}అర్హతలు{% endif %}
+                                </h4>
+                                <p>{{ scheme.display_eligibility }}</p>
+                            </div>
+
+                            <div>
+                                <h4>
+                                    {% if selected_language == 'en' %}Benefits
+                                    {% elif selected_language == 'hi' %}लाभ
+                                    {% elif selected_language == 'kn' %}ಪ್ರಯೋಜನಗಳು
+                                    {% else %}ప్రయోజనాలు{% endif %}
+                                </h4>
+                                <p>{{ scheme.display_benefits }}</p>
+                            </div>
+
+                            <div>
+                                <h4>
+                                    {% if selected_language == 'en' %}Required Documents
+                                    {% elif selected_language == 'hi' %}आवश्यक दस्तावेज़
+                                    {% elif selected_language == 'kn' %}ಅಗತ್ಯ ದಾಖಲೆಗಳು
+                                    {% else %}కావలసిన పత్రాలు{% endif %}
+                                </h4>
+                                <p>{{ scheme.display_documents }}</p>
+                            </div>
+
+                            <div>
+                                <h4>
+                                    {% if selected_language == 'en' %}Application Process
+                                    {% elif selected_language == 'hi' %}आवेदन प्रक्रिया
+                                    {% elif selected_language == 'kn' %}ಅರ್ಜಿ ಪ್ರಕ್ರಿಯೆ
+                                    {% else %}దరఖాస్తు విధానం{% endif %}
+                                </h4>
+                                <p>{{ scheme.display_process }}</p>
+                            </div>
+
+                        </div>
+
+                        {% if scheme.official_link or scheme.official_source_url %}
+
+                            <a
+                                href="{% if scheme.official_link %}{{ scheme.official_link }}{% else %}{{ scheme.official_source_url }}{% endif %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="official-link">
+
+                                {% if selected_language == 'en' %}Visit Official Website →
+                                {% elif selected_language == 'hi' %}आधिकारिक वेबसाइट देखें →
+                                {% elif selected_language == 'kn' %}ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ವೀಕ್ಷಿಸಿ →
+                                {% else %}అధికారిక వెబ్‌సైట్ చూడండి →{% endif %}
+
+                            </a>
+
+                        {% endif %}
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="empty-message">
+
+                        <span>🔍</span>
+
+                        <h3>
+                            {% if selected_language == 'en' %}No Schemes Found
+                            {% elif selected_language == 'hi' %}कोई योजना नहीं मिली
+                            {% elif selected_language == 'kn' %}ಯಾವುದೇ ಯೋಜನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ
+                            {% else %}పథకాలు కనుగొనబడలేదు{% endif %}
+                        </h3>
+
+                        <p>
+                            {% if selected_language == 'en' %}
+                                No schemes are currently available in this category. Try choosing another category.
+                            {% elif selected_language == 'hi' %}
+                                इस श्रेणी में अभी कोई योजना उपलब्ध नहीं है। कोई दूसरी श्रेणी चुनकर देखें।
+                            {% elif selected_language == 'kn' %}
+                                ಈ ವರ್ಗದಲ್ಲಿ ಪ್ರಸ್ತುತ ಯಾವುದೇ ಯೋಜನೆಗಳಿಲ್ಲ. ಬೇರೆ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+                            {% else %}
+                                ప్రస్తుతం ఈ వర్గంలో పథకాలు అందుబాటులో లేవు. ఇతర వర్గాలను ఎంచుకుని చూడండి.
+                            {% endif %}
+                        </p>
+
+                        <a href="/?lang={{ selected_language }}">
+                            {% if selected_language == 'en' %}View All Schemes
+                            {% elif selected_language == 'hi' %}सभी योजनाएँ देखें
+                            {% elif selected_language == 'kn' %}ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ
+                            {% else %}అన్ని పథకాలు చూడండి{% endif %}
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            {% if selected_language == 'en' %}Awareness of government schemes for everyone
+            {% elif selected_language == 'hi' %}सभी के लिए सरकारी योजनाओं की जानकारी
+            {% elif selected_language == 'kn' %}ಎಲ್ಲರಿಗೂ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಅರಿವು
+            {% else %}ప్రతి ఒక్కరికీ ప్రభుత్వ పథకాలపై అవగాహన{% endif %}
+        </p>
+
+        <p>
+            {% if selected_language == 'en' %}Our Schemes | Working for Your Progress
+            {% elif selected_language == 'hi' %}हमारी योजनाएँ | आपकी प्रगति के लिए हमारा प्रयास
+            {% elif selected_language == 'kn' %}ನಮ್ಮ ಯೋಜನೆಗಳು | ನಿಮ್ಮ ಅಭಿವೃದ್ಧಿಗಾಗಿ ನಮ್ಮ ಪ್ರಯತ್ನ
+            {% else %}మన పథకం | మీ అభివృద్ధికి మా ప్రయత్నం{% endif %}
+        </p>
+
+    </footer>
+
+
+    <!-- VOICE ASSISTANCE JAVASCRIPT -->
+    <script>
+
+        let speechState = "idle";
+        let speechRun = 0;
+
+        const selectedLanguage = "{{ selected_language|default:'te' }}";
+
+        const speechLanguageCodes = {
+            te: "te-IN",
+            en: "en-IN",
+            hi: "hi-IN",
+            kn: "kn-IN"
+        };
+        const speechLanguage = speechLanguageCodes[selectedLanguage] || "te-IN";
+
+        let activeRecognition = null;
+
+        const voiceLabels = {
+            te: {
+                listen: "🔊 వినండి",
+                pause: "⏸ విరామం",
+                resume: "▶ కొనసాగించండి"
+            },
+            en: {
+                listen: "🔊 Listen",
+                pause: "⏸ Pause",
+                resume: "▶ Resume"
+            },
+            hi: {
+                listen: "🔊 सुनें",
+                pause: "⏸ रोकें",
+                resume: "▶ जारी रखें"
+            },
+            kn: {
+                listen: "🔊 ಆಲಿಸಿ",
+                pause: "⏸ ವಿರಾಮ",
+                resume: "▶ ಮುಂದುವರಿಸಿ"
+            }
+        }[selectedLanguage] || {
+            listen: "🔊 వినండి",
+            pause: "⏸ విరామం",
+            resume: "▶ కొనసాగించండి"
+        };
+
+
+        function updateVoiceButton() {
+
+            const button = document.getElementById("voiceButton");
+
+            if (!button) return;
+
+            if (speechState === "playing") {
+
+                button.innerHTML = voiceLabels.pause;
+                button.classList.add("speaking");
+
+            }
+
+            else if (speechState === "paused") {
+
+                button.innerHTML = voiceLabels.resume;
+                button.classList.add("speaking");
+
+            }
+
+            else {
+
+                button.innerHTML = voiceLabels.listen;
+                button.classList.remove("speaking");
+
+            }
+
+        }
+
+
+        function startSpeech() {
+
+            if (!("speechSynthesis" in window)) {
+                alert("Your browser does not support speech assistance.");
+                return;
+            }
+
+            const run = ++speechRun;
+
+            window.speechSynthesis.cancel();
+
+            speechState = "playing";
+            updateVoiceButton();
+
+            const introText = {
+                te: "ప్రభుత్వ పథకాల సమాచారం వినడానికి ఇక్కడ నొక్కండి.",
+                en: "Welcome! Listen to information about government schemes.",
+                hi: "सरकारी योजनाओं की जानकारी सुनने के लिए यहाँ दबाएँ।",
+                kn: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಮಾಹಿತಿಯನ್ನು ಕೇಳಲು ಇಲ್ಲಿ ಒತ್ತಿರಿ."
+            }[selectedLanguage];
+
+            // Check whether an occupation is selected
+            const hasSelectedCategory =
+                new URLSearchParams(window.location.search).has("category");
+
+            // Fresh homepage: include occupation list
+            // Selected occupation: skip occupation list
+            let selector = ".welcome-section, .scheme-list";
+
+            if (!hasSelectedCategory) {
+                selector += ", .category-section";
+            }
+
+            const contentElements = document.querySelectorAll(selector);
+
+            let content = "";
+
+            contentElements.forEach(element => {
+
+                const clonedElement = element.cloneNode(true);
+
+                // Remove category emojis
+                clonedElement.querySelectorAll(".category span").forEach(item => {
+                    item.remove();
+                });
+
+                // Remove buttons
+                clonedElement.querySelectorAll("button").forEach(item => {
+                    item.remove();
+                });
+
+                content += clonedElement.innerText + ". ";
+
+            });
+
+            // Remove emojis and unnecessary symbols
+            content = content.replace(/\p{Extended_Pictographic}/gu, "");
+
+            const introSpeech = new SpeechSynthesisUtterance(introText);
+            const mainSpeech = new SpeechSynthesisUtterance(content);
+
+            introSpeech.lang = speechLanguage;
+            mainSpeech.lang = speechLanguage;
+
+            introSpeech.rate = 0.8;
+            mainSpeech.rate = 0.8;
+
+            function finishSpeech() {
+                if (run === speechRun) {
+                    speechState = "idle";
+                    updateVoiceButton();
+                }
+            }
+
+            mainSpeech.onend = finishSpeech;
+            mainSpeech.onerror = finishSpeech;
+
+            window.speechSynthesis.speak(introSpeech);
+            window.speechSynthesis.speak(mainSpeech);
+        }
+
+
+        function toggleSpeech() {
+
+            if (speechState === "playing") {
+
+                window.speechSynthesis.pause();
+
+                speechState = "paused";
+                updateVoiceButton();
+
+            }
+
+            else if (speechState === "paused") {
+
+                window.speechSynthesis.resume();
+
+                speechState = "playing";
+                updateVoiceButton();
+
+            }
+
+            else {
+
+                startSpeech();
+
+            }
+
+        }
+
+
+        function restartSpeech() {
+
+            startSpeech();
+
+        }
+
+
+        function stopSpeech() {
+
+            speechRun++;
+
+            window.speechSynthesis.cancel();
+
+            speechState = "idle";
+            updateVoiceButton();
+
+        }
+        // TWO-WAY VOICE ASSISTANT
+
+function finishListening(recognition) {
+    if (activeRecognition !== recognition) {
+        return;
+    }
+
+    activeRecognition = null;
+
+    const button = document.getElementById("askButton");
+    if (button) {
+        button.classList.remove("listening");
+        button.disabled = false;
+    }
+}
+
+function startListening() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+    const button = document.getElementById("askButton");
+    const status = document.getElementById("listeningStatus");
+
+    if (!button || !status) {
+        return;
+    }
+
+    if (!SpeechRecognition) {
+        status.innerText =
+            "Speech recognition is not supported. Please use Microsoft Edge or Google Chrome.";
+        return;
+    }
+
+    if (activeRecognition) {
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    activeRecognition = recognition;
+
+    const inputLanguage = document.getElementById("speechInputLanguage");
+    recognition.lang = speechLanguageCodes[
+        inputLanguage ? inputLanguage.value : selectedLanguage
+    ] || speechLanguage;
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    button.disabled = true;
+    button.classList.add("listening");
+    status.innerText = {
+        te: "మీ ప్రశ్న వినబడుతోంది...",
+        en: "Listening to your question...",
+        hi: "आपका सवाल सुना जा रहा है...",
+        kn: "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಲಾಗುತ್ತಿದೆ..."
+    }[selectedLanguage] || "Listening to your question...";
+
+    recognition.onresult = function(event) {
+        const result = event.results[event.resultIndex];
+        const question = result && result[0]
+            ? result[0].transcript.trim()
+            : "";
+
+        if (!question) {
+            return;
+        }
+
+        status.innerText = question;
+        answerQuestion(question);
+    };
+
+    recognition.onerror = function(event) {
+        const errorMessages = {
+            te: {
+                "not-allowed": "మైక్రోఫోన్ అనుమతి ఇవ్వండి, ఆపై మళ్లీ ప్రయత్నించండి.",
+                "service-not-allowed": "ఈ బ్రౌజర్‌లో వాయిస్ సేవ అందుబాటులో లేదు.",
+                "audio-capture": "మైక్రోఫోన్ కనబడలేదు. దాన్ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+                "no-speech": "మీ మాట వినబడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి."
+            },
+            en: {
+                "not-allowed": "Allow microphone access, then try again.",
+                "service-not-allowed": "Voice recognition is unavailable in this browser.",
+                "audio-capture": "No microphone was found. Check it and try again.",
+                "no-speech": "No speech was detected. Please try again."
+            },
+            hi: {
+                "not-allowed": "माइक्रोफ़ोन की अनुमति दें, फिर दोबारा कोशिश करें।",
+                "service-not-allowed": "इस ब्राउज़र में वॉइस सेवा उपलब्ध नहीं है।",
+                "audio-capture": "माइक्रोफ़ोन नहीं मिला। उसे जाँचकर दोबारा कोशिश करें।",
+                "no-speech": "आपकी आवाज़ सुनाई नहीं दी। कृपया दोबारा कोशिश करें।"
+            },
+            kn: {
+                "not-allowed": "ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನೀಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+                "service-not-allowed": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ.",
+                "audio-capture": "ಮೈಕ್ರೊಫೋನ್ ಕಂಡುಬಂದಿಲ್ಲ. ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+                "no-speech": "ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+            }
+        };
+        const messages = errorMessages[selectedLanguage] || errorMessages.en;
+
+        status.innerText = messages[event.error] ||
+            "Speech recognition failed. Check microphone access and try again.";
+        finishListening(recognition);
+    };
+
+    recognition.onend = function() {
+        finishListening(recognition);
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        status.innerText =
+            "Could not start speech recognition. Please try again.";
+        finishListening(recognition);
+        console.error("Speech recognition could not start:", error);
+    }
+}
+
+
+
+function answerQuestion(question) {
+
+    const cards = Array.from(document.querySelectorAll(".scheme-card"));
+
+    function normalize(text) {
+        return String(text)
+            .normalize("NFC")
+            .toLowerCase()
+            .replace(/[\u200B-\u200D\uFEFF]/g, "")
+            .replace(/[^a-z0-9\u0C00-\u0C7F\u0900-\u097F\u0C80-\u0CFF\s]/gi, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    const words = normalize(question);
+
+    const categoryWords = {
+        farmer: [
+            "farmer", "farmers", "రైతు", "రైతులు",
+            "రైతుల కోసం", "किसान", "ರೈತ"
+        ],
+        women: [
+            "woman", "women", "మహిళ", "మహిళలు",
+            "महिला", "ಮಹಿಳೆ"
+        ],
+        student: [
+            "student", "students", "స్టూడెంట్",
+            "స్టూడెంట్స్", "స్టూడెంట్‌స్",
+            "విద్యార్థి", "విద్యార్థులు",
+            "विद्यार्थी", "ವಿದ್ಯಾರ್ಥಿ"
+        ],
+        artisan: [
+            "artisan", "artisans", "కళాకార",
+            "कारीगर", "ಕುಶಲಕರ್ಮಿ"
+        ],
+        senior: [
+            "senior", "elderly", "వృద్ధ",
+            "बुजुर्ग", "ಹಿರಿಯ"
+        ],
+        disability: [
+            "disability", "disabled", "దివ్యాంగ",
+            "दिव्यांग", "ವಿಕಲಚೇತನ"
+        ],
+        worker: [
+            "worker", "workers", "కార్మిక",
+            "श्रमिक", "ಕಾರ್ಮಿಕ"
+        ],
+        business: [
+            "business", "వ్యాపార", "व्यापार"
+        ],
+        agri_labour: [
+            "agricultural labour", "farm labour",
+            "వ్యవసాయ కూలీలు", "వ్యవసాయ కార్మికులు"
+        ],
+        livestock: [
+            "livestock", "dairy", "పశు",
+            "పాడి రైతులు", "पशुपालन", "ಹೈನು"
+        ],
+        unemployed: [
+            "unemployed", "నిరుద్యోగ",
+            "बेरोजगार", "ನಿರುದ್ಯೋಗ"
+        ],
+        fisherman: [
+            "fisherman", "fishermen", "మత్స్యకారులు",
+            "మత్స్య", "मछुआरे", "ಮೀನುಗಾರ"
+        ]
+    };
+
+    const schemeKeywords = [
+        "pm kisan",
+        "kisan samman nidhi",
+        "pmmvy",
+        "matru vandana",
+        "nmmss",
+        "national means cum merit",
+        "pm vishwakarma",
+        "vishwakarma",
+        "ignoaps",
+        "adip",
+        "pm sym",
+        "pm svanidhi",
+        "vb g ram g",
+        "mgnrega",
+        "kcc",
+        "animal husbandry",
+        "pmkvy",
+        "pm kvy",
+        "pm mkssy",
+        "mkssy",
+        "pmjdy",
+        "pm jdy"
+    ];
+
+    let matchingCard = null;
+
+    // 1. First identify the occupation/category.
+    for (const [category, terms] of Object.entries(categoryWords)) {
+
+        if (terms.some(term => words.includes(normalize(term)))) {
+
+            matchingCard = cards.find(card =>
+                normalize(card.dataset.category) === normalize(category)
+            );
+
+            if (matchingCard) break;
+        }
+    }
+
+    // 2. If no category matched, check whether
+    // the user actually mentioned a scheme name.
+    if (!matchingCard) {
+
+        const mentionedScheme = schemeKeywords.filter(keyword =>
+            words.includes(normalize(keyword))
+        );
+
+        if (mentionedScheme.length > 0) {
+
+            matchingCard = cards.find(card => {
+
+                const title = normalize(
+                    card.querySelector("h3")?.innerText || ""
+                );
+
+                return mentionedScheme.some(keyword =>
+                    title.includes(normalize(keyword))
+                );
+            });
+        }
+    }
+
+    let answer = "";
+
+    if (matchingCard) {
+
+        const isDocument =
+            /document|documents|పత్ర|దస్త్ర|दस्तावेज|ದಾಖಲೆ/.test(words);
+
+        const isBenefit =
+            /benefit|benefits|లాభ|ప్రయోజన|ఎంత డబ్బు|సహాయం|लाभ|ಪ್ರಯೋಜನ/.test(words);
+
+        const isEligibility =
+            /eligibility|eligible|అర్హ|ఎవరు అర్హ|పాత్ర|पात्र|ಅರ್ಹತೆ/.test(words);
+
+        const isApplication =
+            /apply|application|దరఖాస్తు|ఎలా దరఖాస్తు|आवेदन|ಅರ್ಜಿ/.test(words);
+
+        if (isDocument) {
+            answer = matchingCard.querySelector(
+                ".scheme-details div:nth-child(3)"
+            )?.innerText;
+        }
+        else if (isBenefit) {
+            answer = matchingCard.querySelector(
+                ".scheme-details div:nth-child(2)"
+            )?.innerText;
+        }
+        else if (isEligibility) {
+            answer = matchingCard.querySelector(
+                ".scheme-details div:nth-child(1)"
+            )?.innerText;
+        }
+        else if (isApplication) {
+            answer = matchingCard.querySelector(
+                ".scheme-details div:nth-child(4)"
+            )?.innerText;
+        }
+        else {
+            answer = matchingCard.innerText;
+        }
+
+        if (!answer) {
+            answer = matchingCard.innerText;
+        }
+
+    } else {
+
+        answer = {
+            te: "క్షమించండి. మీ ప్రశ్నను సరిగ్గా గుర్తించలేకపోయాను. దయచేసి మీ వృత్తి లేదా పథకం పేరును మళ్లీ చెప్పండి.",
+            en: "Sorry, I could not identify your question. Please repeat your occupation or scheme name.",
+            hi: "क्षमा करें, मैं आपका सवाल नहीं समझ पाया। कृपया अपना व्यवसाय या योजना का नाम दोबारा बताएं।",
+            kn: "ಕ್ಷಮಿಸಿ, ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೃತ್ತಿ ಅಥವಾ ಯೋಜನೆಯ ಹೆಸರನ್ನು ಮತ್ತೆ ಹೇಳಿ."
+        }[selectedLanguage];
+    }
+
+    document.getElementById("voiceAnswer").innerText = answer;
+
+    speakAnswer(answer);
+}
+
+
+
+function getCookie(name) {
+    const match = document.cookie.match(
+        new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)")
+    );
+    return match ? decodeURIComponent(match[1]) : "";
+}
+
+function askAssistant(question) {
+    const status = document.getElementById("listeningStatus");
+    const answerBox = document.getElementById("voiceAnswer");
+    const loading = {
+        te: "జవాబు తయారుచేస్తున్నాను...",
+        en: "Preparing an answer...",
+        hi: "जवाब तैयार किया जा रहा है...",
+        kn: "ಉತ್ತರವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ..."
+    }[selectedLanguage];
+
+    if (status) status.innerText = question;
+    if (answerBox) answerBox.innerText = loading;
+
+    fetch("{% url 'assistant' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCookie("csrftoken")
+        },
+        body: JSON.stringify({question: question, language: selectedLanguage})
+    })
+    .then(response => response.ok ? response.json() : response.json().then(data => Promise.reject(data)))
+    .then(data => {
+        if (answerBox) answerBox.innerText = data.answer;
+        speakAnswer(data.answer);
+    })
+    .catch(error => {
+        const fallback = {
+            te: "సర్వర్‌కు కనెక్ట్ కాలేకపోయింది.",
+            en: "Could not connect to the server.",
+            hi: "सर्वर से संपर्क नहीं हो सका।",
+            kn: "ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ."
+        }[selectedLanguage];
+        if (answerBox) answerBox.innerText = error.error || fallback;
+    });
+}
+
+function answerQuestion(question) {
+    askAssistant(question);
+}
+
+function speakAnswer(answer) {
+
+    if (!("speechSynthesis" in window)) {
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(answer);
+
+    speech.lang = speechLanguage;
+    speech.rate = 0.85;
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+    </script>
+
+
+    <script>
+        const textQuestionForm = document.getElementById("textQuestionForm");
+        if (textQuestionForm) {
+            textQuestionForm.addEventListener("submit", function(event) {
+                event.preventDefault();
+                const input = document.getElementById("textQuestion");
+                if (input && input.value.trim()) {
+                    answerQuestion(input.value.trim());
+                    input.value = "";
+                }
+            });
+        }
+
+        function updateOfflineBanner() {
+            const banner = document.getElementById("offlineBanner");
+            if (banner) banner.hidden = navigator.onLine;
+        }
+        window.addEventListener("online", updateOfflineBanner);
+        window.addEventListener("offline", updateOfflineBanner);
+        updateOfflineBanner();
+    </script>
+
+    <!-- SERVICE WORKER -->
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register(
+                    "{% static 'schemes/sw.js' %}"
+                )
+
+                .then(() => console.log("Service Worker registered"))
+
+                .catch(error =>
+                    console.log("Service Worker error:", error)
+                );
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

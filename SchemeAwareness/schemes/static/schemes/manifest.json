@@ -1,0 +1,13 @@
+
+{
+  "name": "మన పథకం",
+  "short_name": "మన పథకం",
+  "description": "తెలుగులో ప్రభుత్వ పథకాల సమాచారం",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#f4f8f3",
+  "theme_color": "#176b45",
+  "lang": "te"
+}
